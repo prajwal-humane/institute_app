@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>All Students</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/">🏠 Home</a>
+        <a href="/add">➕ Register Student</a>
+    </div>
+
+    <div class="container">
+        <h2>📋 Registered Students</h2>
+
+        <table>
+            <tr>
+                <th>Roll No</th>
+                <th>Name</th>
+                <th>Subject</th>
+                <th>Email</th>
+                <th>Gender</th>
+                <th>Batch Time</th>
+                <th>Photo</th>
+                <th>Actions</th>
+            </tr>
+
+            {% for s in students %}
+            <tr>
+                <td>{{ s[0] }}</td>
+                <td>{{ s[1] }}</td>
+                <td>{{ s[2] }}</td>
+                <td>{{ s[3] }}</td>
+                <td>{{ s[4] }}</td>
+                <td>{{ s[5] }}</td>
+                <td><img src="{{ url_for('static', filename='uploads/' + s[6]) }}" width="60" height="60" style="border-radius:50%;"></td>
+                <td>
+                    <a href="/view/{{ s[0] }}">👁 View</a> |
+                    <a href="/edit/{{ s[0] }}">✏ Edit</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <footer>Your Vision, Our Precision</footer>
+</body>
+</html>

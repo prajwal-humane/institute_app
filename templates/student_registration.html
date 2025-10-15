@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register Student</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/">🏠 Home</a>
+        <a href="/view">📋 View Students</a>
+    </div>
+
+    <div class="container">
+        <h2>➕ Student Registration</h2>
+
+        <form action="/reg" method="POST" enctype="multipart/form-data">
+            <label>Roll No:</label>
+            <input type="text" name="rollNo" required>
+
+            <label>Full Name:</label>
+            <input type="text" name="name" required>
+
+            <label>Email:</label>
+            <input type="email" name="email" required>
+
+            <label>Subject:</label>
+            <select name="subject" required>
+                {% for s in sub %}
+                    <option value="{{ s[1] }}">{{ s[1] }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Gender:</label>
+            <select name="gender" required>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+            </select>
+
+            <label>Batch Time:</label><br>
+            {% for t in times %}
+                <input type="checkbox" name="batch_time" value="{{ t[1] }}"> {{ t[1] }}<br>
+            {% endfor %}
+
+            <label>Upload Photo:</label>
+            <input type="file" name="photo" required>
+
+            <input type="submit" value="Register Student">
+        </form>
+    </div>
+
+    <footer>© 2025 Student Management | Flask + MySQL</footer>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Profile</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/view">⬅ Back to List</a>
+    </div>
+
+    <div class="container profile-card">
+        <img src="{{ url_for('static', filename='uploads/' + student[6]) }}" alt="Photo">
+        <div class="profile-info">
+            <h2>{{ student[1] }}</h2>
+            <p><strong>Roll No:</strong> {{ student[0] }}</p>
+            <p><strong>Email:</strong> {{ student[3] }}</p>
+            <p><strong>Subject:</strong> {{ student[2] }}</p>
+            <p><strong>Gender:</strong> {{ student[4] }}</p>
+            <p><strong>Batch Time:</strong> {{ student[5] }}</p>
+        </div>
+    </div>
+
+    <footer>© 2025 Student Management | Flask + MySQL</footer>
+</body>
+</html>

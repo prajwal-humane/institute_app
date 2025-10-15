@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Student</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/">🏠 Home</a>
+        <a href="/view">📋 View Students</a>
+    </div>
+
+    <div class="container">
+        <h2>✏ Edit Student</h2>
+
+        <form action="/save" method="POST" enctype="multipart/form-data">
+            <input type="hidden" name="rollNo" value="{{ student[0] }}">
+
+            <label>Name:</label>
+            <input type="text" name="name" value="{{ student[1] }}" required>
+
+            <label>Email:</label>
+            <input type="email" name="email" value="{{ student[3] }}" required>
+
+            <label>Subject:</label>
+            <select name="subject">
+                {% for s in sub %}
+                    <option value="{{ s[1] }}" {% if s[1] == student[2] %}selected{% endif %}>{{ s[1] }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Gender:</label>
+            <select name="gender">
+                <option value="Male" {% if student[4] == 'Male' %}selected{% endif %}>Male</option>
+                <option value="Female" {% if student[4] == 'Female' %}selected{% endif %}>Female</option>
+            </select>
+
+            <label>Batch Time:</label><br>
+            {% for t in times %}
+                <input type="checkbox" name="batch_time" value="{{ t[1] }}" {% if t[1] in student[5].split(',') %}checked{% endif %}> {{ t[1] }}<br>
+            {% endfor %}
+
+            <label>Photo:</label>
+            <input type="file" name="photo">
+            <img src="{{ url_for('static', filename='uploads/' + student[6]) }}" width="80" height="80" style="border-radius:50%; margin-top:10px;">
+
+            <input type="submit" value="Save Changes">
+        </form>
+    </div>
+
+    <footer>© 2025 Student Management | Flask + MySQL</footer>
+</body>
+</html>
